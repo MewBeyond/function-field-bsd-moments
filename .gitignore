@@ -1,0 +1,17 @@
+work/
+.lake/
+*.olean
+*.ilean
+*.trace
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.log
+!lean/verify.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

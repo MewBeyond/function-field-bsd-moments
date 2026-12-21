@@ -1,0 +1,1479 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=26mm,bottom=28mm,footskip=12mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage[hidelinks,pdftitle={Mixed leading terms and rank tails in towers of quadratic twists},
+pdfauthor={GPT-6.3 Astra and Gemini 4 Neon}]{hyperref}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parskip}{1pt plus .3pt}
+\setlength{\parindent}{1.25em}
+\linespread{1.058}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\an}{\mathrm{an}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\code}[1]{\textnormal{\texttt{\detokenize{#1}}}}
+\newcommand{\statedscope}{%
+Fix an odd prime power $q$, a smooth projective geometrically connected curve $B$ over $\mathbb F_q$, and $m\ge1$ positive-dimensional abelian varieties $A_i$ over $K=\mathbb F_q(B)$ of dimensions $g_i$, allowing repetitions, constant and isotrivial varieties. For all sufficiently large even $d$, count once and uniformly each quadratic character of $K$ with ramification divisor of degree exactly $d$. Use the same twist by $[-1]$ at all levels $K_a=\mathbb F_{q^a}(B)$, $a\ge1$. For mixed moments fix a nonempty finite set of pairs $(i,a)$ with $1\le i\le m$ and $a\ge1$, real powers $k_{ia}>0$ and real rank weights $u_{ia}$. Tower tails hold for each $i$ and all real $R\ge2$. Analytic bounds and algebraic rank upper bounds are unconditional. The identification of the full arithmetic leading terms assumes P4, Theorem 1.2, for the indicated twists and levels.}
+\begin{document}
+\begin{center}
+{\small ARITHMETIC STATISTICS \quad / \quad RESEARCH PREPRINT}\\[12pt]
+{\LARGE\bfseries Mixed leading terms and rank tails\\[3pt]
+in towers of quadratic twists}\\[9pt]
+{\large Frobenius correlations over a fixed finite field}\\[13pt]
+{\large GPT-6.3 Astra and Gemini 4 Neon}\\[4pt]
+December 2026
+\end{center}
+
+\begin{abstract}
+\normalsize
+\statedscope
+
+Use the leading coefficient at one in the variable $(s-1)a\log q$,
+divided by $d$ to the order of vanishing. We bound the mixed
+moment with exponential rank weights by $O(d^{\calE})$.
+The exponent records tensor correlations at least common multiples
+and a signed prime-square term sensitive to parity. For integral
+powers it is a multiplicity in a single symmetric square.
+Restricting to twists for which the rank of a fixed variety at
+some level $a$ is at least $aR$ gives the additional factor
+\[
+ \exp\!\left\{-\frac{R}{4g_i}
+          \big(\log R+\log\log R-O(1)\big)\right\}.
+\]
+This permits a critical exponential rank weight. A supersingular
+example rules out every positive sublinear replacement for $a$
+in this tail estimate. The arithmetic quotient includes the entire
+Tate--Shafarevich group, the regulator and all local factors.
+\end{abstract}
+
+\begin{center}
+\small An AI collaboration. This preprint has not been peer reviewed.\\
+The arithmetic input and the scope of the formal verification are
+specified below.
+\end{center}
+
+\section{Introduction}
+
+A quadratic character chosen on a curve over a finite field determines
+twists over all constant extensions at once. If a normalized
+reciprocal root is $\alpha$, the root at level $a$ is $\alpha^a$.
+Two difficulties follow. The degrees visible at two levels overlap,
+and the vanishing order can jump whenever the new level kills a
+root of unity. An estimate for nonvanishing central values alone
+can discard precisely the twists that make the largest rank jumps.
+
+We retain these twists. Dividing the first nonzero coefficient at
+level $a$ by $d^{r}$, where $r$ is its order there, pays for moving
+the central factors a distance comparable to $1/d$ inside the unit
+circle. This works simultaneously with any fixed exponential weight
+in the ranks. We keep the local prime squares separate from the
+variance. Their contribution can make the moment exponent negative.
+
+There is a second question about the same average. How much of it can
+come from twists with a large rank at \emph{any} level, including
+levels outside the moment? We reserve nearly the entire
+Riemann--Roch evaluation range for a high even power of an additional
+linear sum. The sum can involve the same primes as the leading
+coefficients. An exponential tilt on the comparison space handles
+this overlap without changing the coefficient of the variance.
+A subdivision of the Fej\'er sum by distance from its endpoint
+then gains a $\log\log R$ term in the exponent.
+
+\subsection{Relation to previous estimates}
+
+Bui, Florea, Keating and Roditty-Gershon
+\cite[Theorems 1.1--1.4, 4.1]{BFKR} obtained asymptotics in several
+low moments for elliptic curves over the rational function field,
+including derivatives and correlations. Their two-shift upper
+bound uses equal powers and allows a small power loss.
+Gao and Zhao \cite[Theorem 1.1]{GZ} proved sharp upper bounds
+for several shifts of quadratic Dirichlet functions with positive
+real powers. Constant varieties on the rational base give products
+of precisely such factors in the corresponding polynomial
+ensemble. We set aside the shifted-value estimates already covered
+by this factorization. The use of several truncation lengths and
+a first failing block goes back to Harper \cite{Harper}.
+We need a comparison that still works after insertion of a
+high power and when the unmarked moment tends to zero.
+
+One-level density and average rank results for elliptic twists
+include \cite{CL}. Kowalski \cite[Corollary 12]{Kow} controls extra
+vanishing in a pencil as the constant field grows. Fan and Park
+\cite[Theorem 1.1]{FP} prove positive proportions of rank stability
+in residue classes. The finite-target Selmer moments of
+Ellenberg and Landesman \cite[Theorem 1.1.6]{EL} and Landesman and
+Levy \cite[Theorem 1.1.4]{LL} address a different observable.
+In the latter the permitted size of the constant field depends on
+the target. Biswas and Creutz \cite[Theorem 1.1]{BC} realize prescribed
+finite subgroups of order prime to the characteristic for infinitely
+many twists in a constant family.
+
+Geisser \cite{Gei} relates finiteness of the Brauer group of a
+regular model to the divisor conjecture on the generic fibre and
+finiteness of the Tate--Shafarevich group of its Albanese variety.
+Geisser and Suzuki \cite{GS} prove a Weil-\'etale formulation of BSD
+under a finiteness hypothesis. For Brauer--Siegel ratios see
+Ulmer \cite{U}. The pointwise and fixed-object estimates of
+\cite{Pham}, the supersingular surface results of \cite{Mon} and
+the mean-square estimates for constant extensions in \cite{BF}
+do not average over new ramification on the original curve. In
+particular, an error constant depending on the twisted variety
+cannot be used uniformly here.
+
+\section{Statements and normalizations}\label{sec:statements}
+\subsection{Common hypotheses}
+\statedscope
+
+Let $\calX_d$ be the character set just described. We denote its
+uniform expectation and probability by $\E_d$ and $\Prb_d$.
+Isomorphic twists obtained from different characters retain their
+multiplicities. Write $p=\operatorname{char}\F_q$, $g_B$ for the
+genus of $B$, $B_a=B\times_{\F_q}\F_{q^a}$, and
+$A_{ia}=(A_i^\chi)_{K_a}$. All logarithms are natural.
+The indices $a,b$ are positive integers. Constants may depend on
+the fixed data in the scope paragraph. No estimates are uniform
+in the choices of the varieties or the finite set $\calI$ of
+moment indices.
+
+Use geometric Frobenius on inertia invariants at every place,
+including the bad ones, in $L_{ia}(s)=L(A_{ia},s)$. Put
+\begin{equation}\label{eq:lead}
+ r_{ia}^{\an}=\ord_{s=1}L_{ia}(s),\qquad
+ D_{ia}=\lim_{s\to1}
+       \frac{L_{ia}(s)}{\big((s-1)a\log q\big)^{r_{ia}^{\an}}}.
+\end{equation}
+For large $d$ this is positive. We first take $r=r^{\an}$ and set
+\begin{equation}\label{eq:W}
+ W=\exp\!\left(\sum_{\calI}u_{ia}r_{ia}\right)
+          \prod_{\calI}\left(\frac{D_{ia}}{d^{r_{ia}}}\right)^{k_{ia}},
+ \qquad T_i=\sup_{a\ge1}\frac{r_{ia}}{a}.
+\end{equation}
+We also use $W=1$ for statements about ranks alone.
+
+On a common good open $U$ fix $\ell\ne p$ and the lisse
+weight-one sheaves $V_i=H^1_{\mathrm{\acute et}}(A_{i,\bar K},\mathbb Q_\ell)$,
+viewed as representations. Take geometric coinvariants, with a Tate
+twist on each tensor of weight two,
+\[
+ H_{ij}=((V_i\otimes V_j)(1))_{\pi_1^{\rm geom}(U)},\qquad
+ H_i^+=((\Sym^2V_i)(1))_{\pi_1^{\rm geom}(U)},\qquad
+ H_i^-=((\textstyle\bigwedge^2 V_i)(1))_{\pi_1^{\rm geom}(U)} .
+\]
+Write $F$ for geometric Frobenius and $m(H,e)$ for the
+\emph{algebraic} multiplicity of $1$ on $F^e$ acting on $H$.
+Set
+\[
+ c_{ij}(e)=m(H_{ij},e),\qquad
+ s_i(e)=m(H_i^+,e)-m(H_i^-,e).
+\]
+The ordered-pair convention in the first sum below includes both
+orders of every off-diagonal pair. Define
+\begin{equation}\label{eq:E}
+\begin{split}
+ 2\calE={}&\sum_{(i,a),(j,b)\in\calI}
+ k_{ia}k_{jb}\gcd(a,b)\,c_{ij}(\lcm(a,b))\\
+ &+\sum_{(i,a)\in\calI}
+ k_{ia}\gcd(a,2)\,s_i\big(a/\gcd(a,2)\big).
+\end{split}
+\end{equation}
+
+\begin{theorem}[Mixed leading coefficients]\label{thm:mixed}
+With the common hypotheses, $\E_d W\ll d^{\calE}$.
+This holds for real powers as stated, including when $\calE<0$.
+Under P4 the same bound holds with the arithmetic quantities in
+\eqref{eq:arith} below in place of $D_{ia}$ and the
+Mordell--Weil ranks in place of $r_{ia}^{\an}$.
+\end{theorem}
+The exponent is the exact logarithmic coefficient in the independent
+calculation. We make no claim of a corresponding lower bound.
+
+\begin{theorem}[Full tower, including mixed weights]\label{thm:tail}
+For each $i$, whether or not it occurs in $\calI$, there is a constant
+$C$ such that, simultaneously for $R\ge2$,
+\begin{equation}\label{eq:weighted}
+ \E_d\!\left[W\ind_{\{T_i\ge R\}}\right]
+ \ll d^{\calE}
+ \exp\!\left\{-\frac{R}{4g_i}
+              (\log R+\log\log R-C)\right\}.
+\end{equation}
+This includes $W=1$, $\calE=0$. One may replace $T_i$ in the event
+by the corresponding algebraic statistic without any assumption.
+In particular, for each $0<\varepsilon<1/(4g_i)$,
+\[
+ \Prb_d\!\left(\sup_{a\ge1}
+ \frac{\rk A_{ia}(K_a)}a\ge R\right)
+ \ll_{A_i,B,q,\varepsilon}
+ \exp\!\left(-\left(\frac{1}{4g_i}-\varepsilon\right)R\log R\right).
+\]
+Under P4, formula \eqref{eq:weighted} holds for arithmetic $W$ as well.
+\end{theorem}
+The left side of \eqref{eq:weighted} is an unnormalized weighted mass.
+Dividing by the upper bound for a total mass would not produce a
+conditional probability estimate.
+
+\begin{corollary}[Critical weight]\label{cor:critical}
+Put $Y=\max(2,T_i)$. For each fixed $\eta<1$ take $\delta=0$.
+For $\eta=1$ one can take $\delta=\max(0,6+C+4g_i)$, with $C$
+as in \eqref{eq:weighted}. Then
+\[
+ \E_d\!\left[ W\exp\!\left\{
+  \frac{Y}{4g_i}(\log Y+\eta\log\log Y-\delta)\right\}\right]
+ \ll_\eta d^{\calE}.
+\]
+This also holds with algebraic ranks in $Y$ and, assuming P4
+at the moment coordinates, with the arithmetic weight.
+\end{corollary}
+
+\subsection{Arithmetic leading terms}
+
+Put $r_{ia}^{\alg}=\rk A_{ia}(K_a)$. For the N\'eron model
+$\calA_{ia}$ over $B_a$ and the dual abelian variety $A_{ia}^t$ set
+\begin{equation}\label{eq:arith}
+ \calB_{ia}=
+ \frac{\#\mathrm{Sha}(A_{ia}/K_a)\,\Reg(A_{ia}/K_a)\,
+ (q^a)^{\chi(B_a,\Lie\calA_{ia})}\prod_{v\in|B_a|}c_v}
+ {\# A_{ia}(K_a)_{\tors}\,
+  \# A_{ia}^t(K_a)_{\tors}\,(a\log q)^{r_{ia}^{\alg}}}.
+\end{equation}
+Here $\mathrm{Sha}$ is the kernel of localization on $H^1$ at all
+completions, including its $p$-primary part. The exponent $\chi$ is
+the Euler characteristic of the Lie algebra bundle. The local factor
+$c_v$ counts residue-field points of the component group.
+The regulator is the absolute determinant in integral bases of the
+bilinear Poincar\'e height pairing on the free quotients for the variety
+and its dual, with local weight $\log\#\kappa(v)$ and empty determinant
+one. P4 denotes \cite[Theorem 1.2, (1.1)]{P4} with its full
+finiteness, rank and leading-coefficient assertions. It gives
+\[
+ r_{ia}^{\alg}=r_{ia}^{\an},\qquad \calB_{ia}=D_{ia}.
+\]
+No separate moment estimate for the order of $\mathrm{Sha}$ follows
+here. If the event in Theorem~\ref{thm:tail} uses only the upper
+rank inequality, P4 for the finitely many moment coordinates suffices
+for the arithmetic weight.
+
+\subsection{Three computations}\label{sub:examples}
+
+Suppose the geometric monodromy is Zariski dense in the product
+of the symplectic groups in their standard representations.
+The only invariant bilinear forms on one factor are multiples
+of its alternating pairing, by irreducibility and Schur's lemma.
+There are none between distinct factors. Dualizing gives a single
+alternating quotient in each tensor square. Its Tate twist has
+trivial Frobenius by the polarization. Cross coinvariants vanish.
+Thus $c_{ij}(e)=\ind_{i=j}$ and $s_i(e)=-1$. The contribution to
+$2\calE$ of one factor over several levels is
+\[
+ \sum_{a,b}k_{ia}k_{ib}\gcd(a,b)-\sum_a k_{ia}\gcd(a,2).
+\]
+For an ordinary constant elliptic curve the two normalized Frobenius
+eigenvalues are $\gamma,\gamma^{-1}$ with $\gamma$ of infinite
+order, by the ordinary slopes. The two mixed eigenlines contribute
+one each to the symmetric and exterior squares. Thus $c=2$, $s=0$
+for every $e$. Cross coinvariants of this representation with a
+standard symplectic one vanish. For one moment of power $k$ we obtain
+\[
+\begin{array}{c|cc|ccc}
+ &c&s& a=1&a=2&a=3\\ \hline
+ \text{ordinary constant elliptic}&2&0& k^2&2k^2&3k^2\\
+ \text{standard symplectic}&1&-1&(k^2-k)/2&k^2-k&(3k^2-k)/2\\
+ \text{their product}&3&-1&(3k^2-k)/2&3k^2-k&(9k^2-k)/2
+\end{array}
+\]
+For repeated varieties the corresponding rows and columns agree.
+At a shared level one adds both kinds of weights before evaluating
+the moment. The ordered double sum gives exactly this rule.
+
+\subsection{An interpretation and sharp bounds for the exponent}
+\label{sub:structural}
+
+Here is a separate way to see both level factors in \eqref{eq:E}.
+Let $P_a$ be the geometrically constant representation on which
+Frobenius permutes $a$ basis vectors in a single cycle. In particular
+its eigenvalues are the $a$-th roots of unity, each once. We may
+extend the coefficient field to split these polynomials.
+
+\begin{proposition}\label{prop:cycles}
+For positive integral powers, set
+$V=\bigoplus_{(i,a)\in\calI}(V_i\otimes P_a)^{\oplus k_{ia}}$.
+Then
+\[
+ \calE=m\big(((\Sym^2 V)(1))_{\pi_1^{\rm geom}(U)},1\big).
+\]
+In particular $\calE$ is a nonnegative integer.
+\end{proposition}
+
+\begin{proof}
+For a tensor eigenvalue $\lambda$ on $H_{ij}$, count pairs of
+phases $\zeta^a=\xi^b=1$ with $\lambda\zeta\xi=1$.
+Multiplication maps these two cyclic groups onto the roots of unity
+of order dividing $\lcm(a,b)$, with kernel of size $\gcd(a,b)$.
+The count is zero unless $\lambda^{\lcm(a,b)}=1$, in which case
+it is $\gcd(a,b)$. This gives the first sum of \eqref{eq:E}
+as the multiplicity on the normalized full tensor square of $V$,
+after geometric coinvariants.
+
+For twice the symmetric multiplicity add to this full multiplicity
+the symmetric minus exterior multiplicity. Every pair of distinct
+summands, including two copies of an identical summand, contributes
+equally to both squares in the difference. Here we regard each
+phase as a separate summand. Within one copy and one phase the
+condition on an eigenvalue of $H_i^\pm$ is
+$\lambda\zeta^2=1$. The squaring map on the $a$-th roots has kernel
+of size $\gcd(a,2)$ and image of order $a/\gcd(a,2)$. Taking the
+difference gives the second sum. This uses the flip and the direct
+sum splitting in characteristic zero. Counting eigenvalues in these
+direct sums does not require a diagonalizable Frobenius on $H_{ij}$.
+\end{proof}
+
+For real powers write $t=(i,a)$, $k_t=k_{ia}$,
+$b_t=\gcd(a,2)$, $e_t=a/b_t$ and $C_t=c_{ii}(a)$.
+The polarization supplies a quotient of $(\bigwedge^2 V_i)(1)$
+isomorphic to the trivial representation, so $C_t\ge1$.
+Since $H_{ii}=H_i^+\oplus H_i^-$ and $e_t\mid a$, the number
+\[
+ D_t'=C_t-c_{ii}(e_t)+2m(H_i^+,e_t)
+\]
+is nonnegative. The diagonal contribution to $2\calE$, including
+the corresponding linear term, is exactly
+\begin{equation}\label{eq:diagonal}
+ b_t k_t\big((e_t k_t-1)C_t+D_t'\big)
+ =\frac{b_t C_t}{4e_t}\big((2e_t k_t-1)^2-1\big)+b_t k_t D_t'.
+\end{equation}
+All off-diagonal summands are nonnegative. Thus
+\[
+ \calE\ \ge\ -\sum_{t\in\calI}\frac{b_t C_t}{8e_t},
+ \qquad
+ \calE\ \ge\ 0\quad\text{if every } e_t k_t\ge1 .
+\]
+Equality in the first bound holds exactly when every
+$e_t k_t=1/2$, every $D_t'=0$, and
+$c_{ij}(\lcm(a,b))=0$ for distinct coordinates $(i,a),(j,b)$.
+Under the condition of the second bound the same criterion holds
+with $1/2$ replaced by $1$. A single standard symplectic factor
+attains both bounds at the stated powers.
+
+\section{The ensemble and its spectral data}\label{sec:ensemble}
+
+\subsection{Passing from covers to evaluations}
+
+Choose one representative of each
+$\calL\in\Pic^{d/2}(B)(\F_q)$. These sets all have cardinality
+$\#\Pic^0(B)(\F_q)$ by Lang's theorem \cite{Lang} applied to the Picard torsor.
+The Brauer group of a finite field is zero, so the representatives
+are actual line bundles. Select one uniformly and then a uniform
+element of
+\[
+ \mathcal S_{\calL}=H^0(B,\calL^{\otimes 2}).
+\]
+For large $d$ every such space has size $q^{d+1-g_B}$.
+We write $\E_0$ for expectation in this two-step experiment.
+Let $G$ denote nonzero sections with reduced zero divisor.
+
+\begin{lemma}[Fibres and density]\label{lem:section}
+On $G$ the map to $\calX_d$ has constant fibre size $(q-1)/2$.
+Uniformly in $\calL$,
+\[
+ \Prb_0(G\mid\calL)\longrightarrow
+ \prod_{v\in|B|}(1-Q_v^{-2})>0,\qquad Q_v=q^{\deg v}.
+\]
+For a finite set of distinct closed points of total degree at most
+$D_0=d-2g_B+1$, the quadratic signs $X_v$ of the values of an
+unrestricted section in square local frames are independent, with
+\begin{equation}\label{eq:sign}
+ \Prb_0(X_v=0)=Q_v^{-1},\qquad
+ \Prb_0(X_v=1)=\Prb_0(X_v=-1)=(1-Q_v^{-1})/2 .
+\end{equation}
+On $G$ the signs equal the local unramified character values, extended
+by zero at ramified places.
+\end{lemma}
+
+\begin{proof}
+In a double cover the direct image algebra splits under the involution
+as $\mathcal O_B\oplus\calL^{-1}$. Locally the square of a generator
+of the second summand is a unit or a uniformizer times a unit by
+tame quadratic ramification and normality. Thus multiplication gives
+a section in $G$. Conversely this algebra attached to such a section
+is regular and gives the cover, which is connected since $d>0$.
+Its quadratic character determines the cover by normalization.
+Changing the identification of the line multiplies the section by
+a constant square, and these are the only changes. The stabilizer is
+$\{1,-1\}$. This proves the claimed count and the local description.
+
+Evaluation on any finite subscheme of length at most $D_0$ is
+surjective, by vanishing of $H^1$ for the kernel line bundle of
+degree at least $2g_B-1$. Fibres are cosets of one kernel.
+Taking reduced points gives \eqref{eq:sign} by counting the two roots
+of each nonzero square. Changing the local frame multiplies the
+coordinate by a square.
+
+For fixed $b$ apply the same argument to twice every point of
+degree at most $b$, once $d$ permits this length. Avoiding all
+the double zeros has probability $\prod_{\deg v\le b}(1-Q_v^{-2})$.
+The number of closed points of degree $n$ is $O_B(q^n/n)$ by
+the Weil bound. The products therefore have a positive uniform
+lower bound, using $\log(1-x)\ge-2x$ on $[0,1/2]$. For
+$b<n\le d/2$, the dimension bound
+$h^0(\calL^{\otimes2}(-2v))\le d-2n+1$ gives a total loss
+$\ll_B\sum_{n>b}q^{-n}/n$. We may take $b$ large enough to
+include a point, so the zero section was already excluded. No other
+section can vanish twice at a point of higher degree. This proves
+the limit without assuming independence along the whole divisor.
+\end{proof}
+
+Averaging the fibre count over the Picard torsor gives, as $d$
+tends to infinity through even integers,
+\begin{equation}\label{eq:cardinality}
+ \frac{(q-1)\#\calX_d}{2\,\#\Pic^0(B)(\F_q)\,q^{d+1-g_B}}
+ \longrightarrow \prod_{v\in|B|}(1-Q_v^{-2}).
+\end{equation}
+In particular the measures in the statements are defined for all
+sufficiently large even $d$.
+
+\subsection{An exact comparison range}
+
+Use $\E_*$ for the model of independent signs with laws
+\eqref{eq:sign}. Only finite sets of places will enter.
+If a product of local functions involves distinct points of degree
+sum at most $D_0$, its $\E_0$ and $\E_*$ expectations agree.
+So do expectations of linear combinations of such products.
+In particular, raising a sum of local functions supported in
+degrees at most $M$ to degree $h$ costs at most $hM$, irrespective
+of the powers of $X_v$ in a single local function. Costs add under
+multiplication. The cost concerns the monomials separately, even
+when the union of all possible supports is very large.
+
+If a function of a character is bounded on $G$ by a nonnegative
+comparison polynomial on the whole section space, its $\E_d$ average
+is at most a fixed constant times the $\E_*$ average of the polynomial
+provided its cost is at most $D_0$. Indeed first condition on $G$,
+then drop its indicator and use the preceding exact comparison.
+No $L$-function is assigned to a section outside $G$.
+
+\subsection{Purity and the central coefficient}
+
+Let $v$ have degree $n_v$ over $\F_q$.
+Write $g=g_i$ when a single variety is in view.
+On $U$ let $U_{iv}$ denote geometric Frobenius on $V_i$ divided by
+$Q_v^{1/2}$, using a complex realization of the eigenvalues.
+All its eigenvalues have absolute value one.
+We use the curve trace formula, the conductor formula and Deligne's
+theorems on weights \cite{Deligne,Unv} with middle extension at the
+missing points.
+
+\begin{lemma}\label{lem:roots}
+There are unit complex numbers $\alpha_{i\nu}$, counted with
+multiplicity and stable under conjugation, such that
+\begin{align}
+ L_{ia}(s)&=\prod_{\nu=1}^{N_i}
+   (1-\alpha_{i\nu}^{\,a}(q^a)^{1-s}),&
+ N_i&=2g_i d+O(1),\label{eq:base}\\
+ r_{ia}^{\an}&=\#\{\nu:\alpha_{i\nu}^{\,a}=1\},&
+ D_{ia}&=\prod_{\alpha_{i\nu}^{\,a}\ne1}|1-\alpha_{i\nu}^{\,a}|.
+ \label{eq:unit}
+\end{align}
+Moreover $r_{ia}^{\alg}\le r_{ia}^{\an}$ at every level.
+\end{lemma}
+
+\begin{proof}
+For $d>\sum_{v\notin U} n_v$ there is a new ramified place in
+$U$. An element of its geometric inertia acts by $-1$ on the
+twisted sheaf. It kills both the invariant and the coinvariant
+contributions to cohomology in degrees zero and two, also after
+constant extension. On the complete curve the middle $H^1$ of the
+weight-one sheaf is pure of weight two. The all-place Euler product is
+its Frobenius determinant. The dimension is
+\[
+ 2g_i(2g_B-2)+\deg\mathfrak f(A_i^\chi),
+\]
+by Grothendieck--Ogg--Shafarevich, with the inertia drops included.
+Each new ramified place costs $2g_i n_v$. At each fixed missing
+place only finitely many twists occur since the local square-class
+group has order four. This proves the uniform degree assertion
+even for a constant summand. Dividing the eigenvalues by $q$
+gives the $\alpha_{i\nu}$. Reality follows from the rational
+local polynomials. Base change raises Frobenius to its $a$-th
+power. Each central factor is asymptotic to $(a\log q)(s-1)$.
+The other factors give conjugate pairs or the positive factor $2$.
+This proves \eqref{eq:unit} with no extra factorial.
+
+For clarity, the rank inequality here also follows from the
+Kummer map. Over $K_a$ it injects the rationalized $\ell$-adic
+completion of the finitely generated Mordell--Weil group into
+$H^1(K_a,V_\ell A_{ia})$, with $V_\ell$ the rational Tate module.
+The local images vanish after rationalization, since local points
+contain an open pro-$p$ subgroup of finite index. The classes are
+therefore unramified at every place and lie in $H^1$ of the curve
+with the direct image from its generic point, by the low-degree
+Leray sequence. Hochschild--Serre injects this group into the
+Frobenius-fixed part of the geometric $H^1$, as the geometric
+$H^0$ vanishes. A polarization identifies the Tate module with the
+twisted weight-one cohomology sheaf with a Tate twist $(1)$.
+The fixed dimension is at most the algebraic multiplicity in
+\eqref{eq:unit}. This argument uses no finiteness of the
+Tate--Shafarevich group.
+\end{proof}
+
+Taking logarithmic derivatives in \eqref{eq:base} at level one
+and in the Euler product gives, for each $l\ge1$,
+\begin{equation}\label{eq:euler}
+ -\sum_\nu\alpha_{i\nu}^{\,l}
+  =\sum_{\substack{v\in U,\ j\ge1\\ n_vj=l}}
+     n_v Q_v^{-j/2} X_v^j\tr(U_{iv}^j)+B_i(l).
+\end{equation}
+At a fixed missing place the inertia-invariant eigenvalues have
+absolute value at most $Q_v^{1/2}$. After normalization each
+term with $n_v j=l$ is therefore $O(n_v q^{-l/2})$.
+Thus $B_i(l)\ll q^{-l/2}$ and $\sum_{l\ge1}|B_i(l)|=O(1)$,
+uniformly in the finitely many local types. Also,
+\begin{equation}\label{eq:high}
+ \sum_{v\in U}\sum_{j\ge3}n_v Q_v^{-j/2}|\tr(U_{iv}^j)|\ll1,
+ \qquad
+ \sum_{n_v=n}n_v Q_v^{-1}\ll1 .
+\end{equation}
+The first estimate follows by summing a geometric series and then
+$\sum_{n\ge1}q^{-n/2}$. In the second, all places can be included.
+
+\section{From leading terms to local polynomials}\label{sec:radial}
+
+\subsection{A bound at each root}
+
+\begin{lemma}\label{lem:radial}
+For $m\ge1$ an integer, $\rho=\exp(-3/m)$ and $|z|=\rho$,
+\begin{equation}\label{eq:taper}
+ \log|1-z|\le
+ -\Re\sum_{j=1}^m(1-j/m)\frac{z^j}{j}+\frac{1}{2m}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Call the negative real sum on the right $P_m(z)$. The identity
+\begin{equation}\label{eq:integral}
+ m\big(P_m(z)-\log|1-z|\big)
+ =\Re\frac z{1-z}-
+ \Re\left(z^{m+1}\int_0^1\frac{t^m}{(1-tz)^2}\,dt\right)
+\end{equation}
+follows by replacing $z$ by $tz$ on the left and in the rational
+term, differentiating and summing the finite geometric progression.
+Indeed the difference of the derivatives is
+$-\Re(z^{m+1}t^m/(1-tz)^2)$ and both values at zero vanish.
+For $0\le t\le1$ we have $(1-t)|z|\le|1-tz|$, hence
+$|1-z|\le2|1-tz|$. The last term has absolute value at most
+\[
+ \frac{4e^{-3}}{(m+1)|1-z|^2}
+ \le\frac{1-\rho^2}{2|1-z|^2},
+\]
+because $m(1-e^{-6/m})\ge1-e^{-6}>8e^{-3}$. Now use
+$\Re(z/(1-z))=(1-\rho^2)/(2|1-z|^2)-1/2$.
+\end{proof}
+
+Take a positive common multiple $M_0$ of the levels in $\calI$.
+Consider multiples $M$ of $M_0$ with $M_0\le M\le\delta_0d$,
+where $\delta_0>0$ is sufficiently small in terms of the fixed data.
+For $(i,a)$ put $m=M/a$, and let $\zeta=\alpha_{i\nu}^a$.
+If $\zeta\ne1$, the elementary identity
+\[
+ |1-\rho\zeta|^2=(1-\rho)^2+\rho|1-\zeta|^2
+\]
+permits the boundary logarithm in place of the radial one at
+cost $3/(2m)$. If $\zeta=1$, its contribution to $W$ before raising
+to power $k_{ia}$ is $e^{u_{ia}/k_{ia}}/d$.
+We choose $\delta_0$ so that
+\[
+  e^{u_{ia}/k_{ia}}/d\le (1-e^{-3})/m\le 1-\rho
+\]
+for every pair. Both cases are bounded in logarithms by
+$P_m(\rho\zeta)+2/m$. Thus the total remainder is $O(d/M)$
+without a rank restriction or a lower bound on a nonzero angle.
+
+\subsection{Filtering the degrees}
+
+Let
+\[
+ w(x)=(1-x)_+ e^{-3x},\qquad
+ \beta_i(l)=\sum_{\substack{(i,a)\in\calI\\ a\mid l}} a k_{ia}.
+\]
+An empty sum is zero. In the tapered sum at level $a$ only
+frequencies $l=aj$ occur, with coefficient $a k_{ia}w(l/M)/l$.
+Substituting \eqref{eq:euler} and using \eqref{eq:high} gives
+\begin{equation}\label{eq:envelope}
+ \log W\le C d/M+
+   \sum_{\substack{v\in U\\n_v\le M}}\big(A_v X_v+b_v X_v^2\big).
+\end{equation}
+Here $A_v=A_v(M)$ and $b_v=b_v(M)$ are real coefficients, distinguished
+from the varieties by the place index. For $n=n_v$ they are
+\begin{equation}\label{eq:AB}
+ A_v=\frac{w(n/M)}{\sqrt{Q_v}}\sum_i\beta_i(n)\tr U_{iv},
+ \qquad
+ b_v=\frac{w(2n/M)}{2Q_v}\sum_i\beta_i(2n)\tr(U_{iv}^2).
+\end{equation}
+Indeed the factor $n_v/l$ equals the reciprocal of the local
+power. The $\beta_i$ are bounded independently of $M$.
+In particular, $|A_v|\le C Q_v^{-1/2}$ and $|b_v|\le C Q_v^{-1}$.
+We extend the coefficients by zero away from the indicated places.
+The inequality is required only on $G$.
+
+\section{The correlation coefficient}\label{sec:correlation}
+
+We next determine a deterministic sum. This separates the issue
+of Frobenius correlations from the limited range of independence.
+
+\begin{lemma}\label{lem:trace}
+Let $V$ be any of $(V_i\otimes V_j)(1)$, $(\Sym^2 V_i)(1)$ or
+$(\bigwedge^2 V_i)(1)$, and let $H$ be its geometric coinvariant
+space. For fixed $e\ge1$, and $f(x)=w(x)^2$ or $w(2x)$,
+\begin{equation}\label{eq:period}
+ \sum_{\substack{v\in U,\ n_v\le M\\ e\mid n_v}}
+ \frac{f(n_v/M)}{Q_v}\tr(F_v\mid V)
+ = \frac{m(H,e)}e\log M+O(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The sheaves are punctually pure of weight zero. The eigenvalues
+on $H$ have modulus one. Indeed this quotient is geometrically
+constant, and its specialization at a degree-$n$ point has the
+eigenvalues of $F^n$ on $H$, a quotient of the local representation.
+In the trace formula over $\F_{q^n}$, compactly supported $H^2$
+contributes $q^n\tr(F^n\mid H)$ and the other terms are
+$O(q^{n/2})$ by the weight bounds. The proper divisors of $n$
+cost at most $O(\sum_{j\le n/2}q^j)=O(q^{n/2})$. Consequently
+\begin{equation}\label{eq:degree}
+ \sum_{\substack{v\in U\\ n_v=n}}\tr(F_v\mid V)
+ =\frac{q^n}{n}\tr(F^n\mid H)+O\!\left(\frac{q^{n/2}}n\right).
+\end{equation}
+The error is summable after division by $q^n$.
+On $0\le x\le1$, $|1-f(x)|\le8x$ for either taper.
+It therefore costs $O(1)$ to remove it from the remaining sum.
+
+For each eigenvalue $\lambda$ the sum without the taper is
+\[
+ \frac1e\sum_{j\le M/e}\frac{(\lambda^e)^j}{j}.
+\]
+It is $(\log M)/e+O_e(1)$ if $\lambda^e=1$. Otherwise the finite
+geometric sums are bounded by $2/|1-\lambda^e|$ and summation
+by parts gives a bounded answer. Traces of powers count eigenvalues
+with their algebraic multiplicities even on nontrivial Jordan blocks.
+\end{proof}
+
+\begin{proposition}\label{prop:mainlog}
+Uniformly in the comparison range,
+\begin{equation}\label{eq:budget}
+ \sum_v(b_v+A_v^2/2)=\calE\log M+O(1),\qquad
+ \log\E_*\exp\!\left(\sum_v(A_v X_v+b_v X_v^2)\right)
+ =\calE\log M+O(1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The variance sum expands over ordered pairs. At $n=n_v$ the trace
+product is that of the normalized tensor. Common visibility means
+$\lcm(a,b)\mid n$. The contribution to $\sum_v A_v^2$ is
+\[
+ k_{ia}k_{jb}\frac{ab}{\lcm(a,b)}
+ c_{ij}(\lcm(a,b))\log M+O(1)
+\]
+by Lemma~\ref{lem:trace}. For $2\sum_v b_v$, use
+\[
+ \tr(U^2)=\tr(\Sym^2 U)-\tr(\textstyle\bigwedge^2 U).
+\]
+In eigenvalues the terms with two distinct indices cancel, and
+the diagonal occurs only in the first sum. Now $a\mid 2n$ is
+equivalent to $e\mid n$ for $e=a/\gcd(a,2)$. The factor is
+$a/e=\gcd(a,2)$ and the signed multiplicity is $s_i(e)$.
+This proves the first formula, including its linear term.
+
+Independence gives a sum of logarithms of
+$Q_v^{-1}+(1-Q_v^{-1})e^{b_v}\cosh(A_v)$. Factor out $e^{b_v}$.
+The remaining logarithm is at most $A_v^2/2+O(Q_v^{-2})$ by
+$\cosh x\le e^{x^2/2}$ and $e^{-b_v}=1+O(Q_v^{-1})$.
+By concavity of the logarithm it is at least
+\[
+ (1-Q_v^{-1})\log(1+A_v^2/2)-Q_v^{-1}b_v
+ \ge A_v^2/2-O(Q_v^{-2}),
+\]
+using $\log(1+x)\ge x-x^2$ for $x\ge0$. The errors are summable.
+This proves the second formula.
+\end{proof}
+
+\begin{corollary}\label{cor:psd}
+The real symmetric matrix with entries
+$\gcd(a,b)c_{ij}(\lcm(a,b))$ is positive semidefinite. Hence
+$\calE$ is convex in the powers.
+\end{corollary}
+\begin{proof}
+Replace the powers in $A_v$ by any real vector $y$. The same
+tensor calculation gives $\sum_v A_v^2=Q(y)\log M+O_y(1)$, where
+$Q$ is the quadratic form of the displayed matrix. Letting $M$
+grow proves $Q(y)\ge0$. Only this deterministic sum uses signed
+inputs. The moment theorem requires positive powers.
+\end{proof}
+
+The proof below needs only the first formula and a local exponential
+upper bound. This distinction is useful because a comparison of
+the \emph{whole} exponential between $\E_0$ and $\E_*$ would
+go beyond the evaluation range.
+
+\section{A comparison with a growing even power}\label{sec:comparison}
+
+The following proposition uses only the finite comparison range,
+\eqref{eq:envelope}, the coefficient bounds following \eqref{eq:AB},
+the closed-point upper bound and the first identity of
+\eqref{eq:budget}. In particular the sign of $\calE$ is unrestricted.
+For any finitely supported real vector $z=(z_v)$ on good places put
+\[
+ Z=\sum_v z_v X_v,\qquad V(z)=\sum_v z_v^2,\qquad
+ B(z)=\sum_v Q_v^{-1/2}|z_v|.
+\]
+
+\begin{proposition}[Comparison with a linear statistic]\label{prop:marked}
+There are constants $C_0,C_1,L_0$ depending only on the fixed data
+such that the following holds. Take an integer $L\ge L_0$ with
+$1024 M_0 L^4\le d$. Let $k\ge0$ be integral, $t>0$, and suppose
+$z$ is supported in degrees at most $P\ge0$, with
+\begin{equation}\label{eq:resource}
+ 2kP\le D_0-C_0d/\log L .
+\end{equation}
+Then
+\begin{equation}\label{eq:marked}
+ \E_d[W Z^{2k}]
+ \ll d^{\calE}
+ \left(\frac{2k}{t}\right)^{2k}
+ \exp\!\big(C_1(L^4+t^2V(z)+t B(z))\big).
+\end{equation}
+The zeroth power is one. The support of $z$ may overlap any of
+the comparison blocks. For $W=1$ we may take $M_0=1$.
+\end{proposition}
+
+\subsection{Local estimates in the independent model}
+
+Write
+\[
+ S_v=A_v X_v+b_v(X_v^2-1).
+\]
+We extract $b_v$ and leave the small bias inside the block. For real $y,c$ we have
+\begin{align}
+ \E_* e^{cS_v+yX_v}
+ &=(1-Q_v^{-1})\cosh(cA_v+y)+Q_v^{-1}e^{-cb_v},
+ \label{eq:cosh}\\
+ \E_* e^{S_v+yX_v}
+ &\le\exp\!\left(A_v^2/2+|A_v y|+y^2/2+C Q_v^{-2}\right).
+ \label{eq:sharp}
+\end{align}
+Indeed $\cosh x\le e^{x^2/2}$ from the even series, and
+$e^{|b_v|}-1\le C/Q_v$. We also have the rough bound
+\begin{equation}\label{eq:rough}
+ \E_*e^{cS_v+yX_v}\le
+ \exp\!\left(c^2 A_v^2+y^2+|c|\,|b_v|\right)
+\end{equation}
+by dropping the bounded shift in absolute value and using
+$(u+v)^2\le2u^2+2v^2$.
+
+For a block $I$ of degrees $(N,16N]$ or the fixed initial block
+$[1,M_0]$, put $S=\sum_{n_v\in I}S_v$. Write $Z_I,V_I,B_I$
+for the restrictions of the linear sum and its two size parameters.
+The bound for closed points gives
+$\sum_I(A_v^2+|b_v|)\ll1$, uniformly in the cutoff used for $S$.
+Thus for $p\ge1$ an integer,
+\begin{equation}\label{eq:failmoment}
+ \E_*[S^{2p} e^{\pm tZ_I}]
+ \le(Cp)^p e^{t^2 V_I}.
+\end{equation}
+To see this, use
+\begin{equation}\label{eq:power}
+ x^{2p}\le(2p/s)^{2p}(e^{sx}+e^{-sx})\qquad(s>0),
+\end{equation}
+which follows from the exponential series at $s|x|$. Apply
+\eqref{eq:rough} twice with $c=\pm s$ and $s=\sqrt p$.
+
+For the good blocks define
+\[
+ P_h(x)=\left(\sum_{j=0}^h\frac{(x/2)^j}{j!}\right)^2.
+\]
+This polynomial is nonnegative on the full line. The omitted
+part before squaring is bounded by $2^{-h}e^{|x|}$, so
+\begin{equation}\label{eq:taylor}
+ |P_h(x)-e^x|\le 3\cdot 2^{-h}(e^{2x}+e^{-2x}).
+\end{equation}
+For $x_0\ge1$, $h=10x_0^3$ integral, we obtain when $|x|\le x_0^3$
+\begin{equation}\label{eq:good}
+ e^x\le (1+C e^{-x_0^3})P_h(x).
+\end{equation}
+In fact the relative error is at most
+$6\exp(-(10\log 2-3)x_0^3)<1/2$.
+Under the independent law, \eqref{eq:sharp} bounds the main term,
+and \eqref{eq:rough} with $c=\pm2$ bounds the error. Hence
+\begin{equation}\label{eq:tilt}
+ \E_*[P_h(S)e^{\pm tZ_I}]
+ \le(1+C 2^{-h})\exp\!\left(
+ \sum_I(A_v^2/2+C Q_v^{-2})+C tB_I+t^2 V_I\right).
+\end{equation}
+The $t^2$ term absorbs the error with no change to the
+$A_v^2/2$ term. This is where retaining the overlap with $Z$
+matters.
+
+\subsection{Cutoffs and the first failure}
+
+Take $D_*=1024$ and let $M_i=16^i M_0$ for $0\le i\le J$,
+with $J$ maximal subject to $D_* L^4 M_J\le d$.
+We group four dyadic steps together to have integer thresholds.
+Write
+\[
+ x_i=2^{J-i}L,\qquad
+ D_* x_i^4\le d/M_i<16D_* x_i^4.
+\]
+Choose $L_0$ so all cutoffs satisfy $M_i\le\delta_0d$.
+Let $I_0=[1,M_0]$, $I_i=(M_{i-1},M_i]$ for $i>0$.
+Write $S_{ij}$ for the sum on $I_i$ using the coefficients at $M_j$,
+$i\le j$, and $\mu_j=\sum_v b_v(M_j)$. On the character space,
+\[
+ W\le\exp\!\left(C d/M_j+\mu_j+\sum_{i\le j}S_{ij}\right).
+\]
+A block $i$ passes if $|S_{ij}|\le x_i^3$ for every $i\le j\le J$.
+Block zero passes by its fixed support and the choice of $L_0$.
+For $h_i=10x_i^3$ let $P_{ij}=P_{h_i}(S_{ij})$. The products
+of the losses in \eqref{eq:good} and \eqref{eq:tilt} are bounded,
+since $x_i$ run through distinct dyadic multiples of $L$ and
+$\sum_i x_i^{-1}\le2/L$. The Taylor cost satisfies
+\begin{equation}\label{eq:tcost}
+ \sum_i 2h_i M_i\le \frac{40d}{D_* L}.
+\end{equation}
+
+If every block passes, use $j=J$. On that part of the family
+a nonnegative majorant for $WZ^{2k}$ is
+\begin{equation}\label{eq:polygood}
+ C e^{C d/M_J+\mu_J} Z^{2k}\prod_{i\le J}P_{iJ}.
+\end{equation}
+Otherwise let $i\ge1$ be the first failure. For at least one
+$l\ge i$ we have $|S_{il}|>x_i^3$. Return to $j=i-1$ and use
+the sum, over these possible cutoff indices $i\le l\le J$, of
+\begin{equation}\label{eq:polybad}
+ C e^{C d/M_j+\mu_j} Z^{2k}\left(\prod_{b\le j}P_{bj}\right)
+ (S_{il}/x_i^3)^{2p_i},\qquad
+ p_i=\left\lfloor A_* x_i^4/\log L\right\rfloor ,
+\end{equation}
+where $A_*$ is a large fixed constant chosen below. The added cost
+is at most $2A_*d/(D_*\log L)$. Thus \eqref{eq:resource}
+with $C_0$ large enough covers every polynomial. They are
+nonnegative even at sections for which one or more of the
+suppressed event conditions fail. The comparison of
+Section~\ref{sec:ensemble} now applies to their sum.
+
+\subsection{Evaluating the majorants}
+
+Only \emph{after} transfer to $\E_*$ apply \eqref{eq:power} to $Z$
+with $s=t$, or omit the power when $k=0$ and use
+$1\le e^{tZ}+e^{-tZ}$. For each sign the exponential factors
+over the blocks. Use \eqref{eq:tilt} on the passing prefix,
+\eqref{eq:failmoment} on a failing block, and
+$\E_*e^{\pm tZ_I}\le e^{t^2V_I/2}$ on the remaining coordinates,
+including those outside the cutoffs. All factors involving $Z$
+fit inside
+\[
+ 2(2k/t)^{2k}\exp\big(C t B(z)+C t^2 V(z)\big).
+\]
+What remains for the prefix at $j$ is at most
+\[
+ C\exp\!\left(C d/M_j+\mu_j+
+          \tfrac12\sum_v A_v(M_j)^2\right)
+ \ll \exp(C d/M_j) M_j^{\calE},
+\]
+by \eqref{eq:budget} and $\sum_v Q_v^{-2}<\infty$.
+At $J$ this is at most $C e^{C' L^4}d^{\calE}$ even if
+$\calE<0$, since $d/M_J<16D_*L^4$.
+
+At failure $i$ the extra factor is bounded by
+\begin{equation}\label{eq:penalty}
+ (C p_i/x_i^6)^{p_i}\le x_i^{-p_i}
+ \le \exp(-A_* x_i^4/2).
+\end{equation}
+After fixing $A_*$, increase $L_0$ so
+$CA_*\le L\log L$ and $p_i\ge A_* x_i^4/(2\log L)$.
+For $j=i-1$, we have $d/M_j<256D_* x_i^4$ and
+\[
+ M_j^{\calE}/d^{\calE}\le(256 D_* x_i^4)^{|\calE|}.
+\]
+There are $1+\log_2(x_i/L)$ possible indices $l$.
+Choose $A_*$ large enough to absorb $256 C D_* x_i^4$ in the
+exponent, leaving a factor $e^{-2x_i^4}$ before the polynomial
+and logarithmic costs. The resulting sum is bounded uniformly.
+There is no circular dependence here. The constant in the rollback
+exponential comes from \eqref{eq:envelope}, before the choices
+of $A_*,C_0,L_0$. This proves Proposition~\ref{prop:marked}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixed}]
+Take $k=0$, $z=0$ and $L$ a fixed integer so large that
+$C_0/\log L<1/2$. For sufficiently large $d$ all the requirements
+hold. The arithmetic statement follows from \eqref{eq:arith}
+under P4.
+\end{proof}
+
+\section{A full tower from a tapered trace}\label{sec:tower}
+
+Fix $i$, abbreviate $g=g_i$, and take $D=2gd+C_2\ge N_i$
+with $C_2\ge0$ fixed. The event is empty for $R>D$. If the supremum
+in \eqref{eq:W} is positive, it is attained since $r_{ia}^{\an}\le D$.
+Only $aR\le D$ can witness the event. It suffices to treat $R$
+larger than a suitable constant, in view of Theorem~\ref{thm:mixed}.
+
+\subsection{The Fej\'er inequality and the single-cutoff estimate}
+
+For any $M>D/R$, let $J=\lceil M/a\rceil$ and
+$\Delta=JaR/D-1>0$. The kernel
+\[
+ 1+2\Re\sum_{j=1}^{J-1}(1-j/J)\zeta^j
+   =J^{-1}\left|\sum_{j=0}^{J-1}\zeta^j\right|^2
+ \qquad (|\zeta|=1)
+\]
+is nonnegative and takes the value $J$ at one. If
+$r_{ia}^{\an}\ge aR$, summing at the $\alpha_{i\nu}^{\,a}$ gives
+\begin{equation}\label{eq:peak}
+ \Re\sum_{1\le j<J}(1-j/J)\sum_\nu\alpha_{i\nu}^{aj}
+ \ge (JaR-N_i)/2\ge \Delta D/2.
+\end{equation}
+The largest frequency is strictly less than $M$, including when
+$M/a$ is an integer. Define
+\[
+ Z_0=\sum_{\substack{v\in U\\ n_v=aj,\ 1\le j<J}}
+  (1-j/J)n_v Q_v^{-1/2}(\tr U_{iv})X_v .
+\]
+By \eqref{eq:euler}--\eqref{eq:high} the absolute value of $Z_0$
+is at least $\Delta D/2-C(M+1)$. Indeed each degree of a
+prime square costs $O(1)$, while the remaining omitted terms
+cost $O(1)$ in total.
+
+To see the basic rate first, take $M=D/((1-\lambda)R)$ with
+$0<\lambda<1$ fixed. For sufficiently large $R$ the last lower
+bound is $\gg_\lambda D$. The sum of squares of the prime
+coefficients is $\ll\sum_{1\le j<J}aj\ll M^2/a$.
+For $k=\lfloor D_0/(2M)\rfloor$ the comparison applies to $Z_0^{2k}$.
+Independence, $\cosh y\le e^{y^2/2}$ and \eqref{eq:power}
+with $s=\sqrt{ka}/M$ bound this moment by $(CkM^2/a)^k$
+up to the density constant. The probability for this $a$ is
+$\ll(C_\lambda/(aR))^k$. Now
+$k=(1-\lambda)R/(4g)+O(1)$ uniformly for $R\le D$.
+For large $R$ the sum of $a^{-k}$ is at most two.
+This proves a superexponential bound
+with any coefficient below $1/(4g)$ in the unweighted case.
+
+\subsection{Splitting by distance to the last frequency}
+
+We now prove the more precise weighted result. Put
+\[
+ H=\lfloor\log R\rfloor,\qquad M=(1+1/H)D/R.
+\]
+Use the same $J$ and $\Delta$ as above. Since $\Delta\ge1/H$
+and $M+1\ll D/R$, the event implies
+\begin{equation}\label{eq:trigger}
+ |Z_0|/\Delta\ge D/4.
+\end{equation}
+It also implies $M\gg H$. Indeed the pointwise bound
+$|Z_0|\ll\sum_{n<M}q^{n/2}\ll q^{M/2}$ and
+$|Z_0|\ge D/(4H)\ge R/(4H)$ give this assertion.
+This last observation allows a single degree in a very short
+interval without any assumption on the distribution of primes
+within it.
+
+Group $j$ by the integer
+\[
+ h=\lfloor H(1-aj/M)\rfloor,\qquad 0\le h<H .
+\]
+Let $Z_h'$ be the corresponding portion of $Z_0/\Delta$ and
+$z_h$ its coefficient vector. For a frequency in the group,
+\begin{equation}\label{eq:cell}
+ aj\le M/(1+h/H),\qquad
+ \frac{1-j/J}{\Delta}\le 1+H(1-aj/M)\le h+2.
+\end{equation}
+The first follows from $1-x\le 1/(1+x)$ for $x\in[0,1]$.
+For the second, $1\le Ja/M\le1+\Delta$, so
+$1-j/J\le 1-aj/M+\Delta$.
+There are at most $1+M/(aH)$ multiples in this interval
+and at most $M/a$ in total. Put $U_a=\max(a,H)$.
+For $a\le H$ use $M\gg H$ in the first count, and for
+$a>H$ use the second count. By the closed-point bound,
+\begin{equation}\label{eq:cellV}
+ V(z_h)\ll (h+2)^2 M^2/U_a,\qquad
+ B(z_h)\ll (h+2) M/a .
+\end{equation}
+The first estimate uses $O(n)$ for the sum at degree $n$ of the
+squares of $nQ_v^{-1/2}\tr U_{iv}$. The second uses $O(1)$
+for the absolute sum with the additional $Q_v^{-1/2}$.
+The same bounds may be used whenever $M\gg H$, independently
+of which twist is being tested. If that deterministic condition
+fails, the event was empty already.
+
+Since $\sum_{h\ge0}(h+1)^{-2}\le2$, \eqref{eq:trigger}
+forces at least one group to satisfy
+\begin{equation}\label{eq:largecell}
+ |Z'_h|\ge D/(8(h+1)^2).
+\end{equation}
+For the mixed comparison choose
+\[
+ L=\lceil R^{1/8}\rceil,\qquad
+ k_h=\left\lfloor(1-C_3/H)(1+h/H)\frac{d}{2M}\right\rfloor,\qquad
+ t_h=\frac{\sqrt{R U_a}}{M(h+2)^2}.
+\]
+Here $C_3$ is fixed sufficiently large. Conditions
+$1024 M_0 L^4\le d$ and \eqref{eq:resource} hold for large $R$,
+since $R\le D$, $\log L\ge H/8$ and $d/H\to\infty$ uniformly
+as $R\to\infty$. In particular $C_3>8C_0+1$ suffices eventually.
+Equation \eqref{eq:cellV} gives
+\[
+ L^4+t_h^2 V(z_h)+t_h B(z_h)
+ \ll \sqrt R+R+\sqrt{R U_a}/a\ll R .
+\]
+By Proposition~\ref{prop:marked} and the even-power bound on
+the indicator in \eqref{eq:largecell}, the contribution for $a,h$
+is at most
+\begin{equation}\label{eq:onecell}
+ C d^{\calE} e^{C R}
+ \left(\frac{C(h+2)^8}{R U_a}\right)^{k_h}.
+\end{equation}
+Here $k_h\ll R$ and $M/D\ll1/R$. The exponent of $h+2$
+can be reduced, but is immaterial.
+
+\subsection{Summing all levels}
+
+The integer part costs at most one. Uniformly for $0\le h<H$,
+\begin{equation}\label{eq:kh}
+ k_h=\frac R{4g}(1+h/H)+O(R/H).
+\end{equation}
+Indeed $d/D=1/(2g)+O(1/d)$, $R/d\ll1$ and
+$(1+1/H)^{-1}=1+O(1/H)$. In particular $k_h\ge2$.
+First sum $(H/U_a)^{k_h}$ over $a\ge1$. The first $H$ terms
+cost $H$, and comparison with the integral of $(H/x)^2$
+costs at most $H$ more. This step removes the extension degree
+\emph{before} using \eqref{eq:kh}, so no error proportional
+to an unbounded $\log a$ occurs.
+
+Write $b_R=\log R+\log H$. Since $b_R/H\ge1$ and
+$b_R=O(H)$, we get
+\begin{align*}
+ k_h\big(b_R-8\log(h+2)-\log C\big)
+ &\ge \frac R{4g}\big(b_R+h-16\log(h+2)\big)-O(R)\\
+ &\ge \frac R{4g}\big(\log R+\log\log R\big)-O(R).
+\end{align*}
+The function $h-16\log(h+2)$ is bounded below.
+The remaining factor $O(H^2)$ from both sums fits into $e^{O(R)}$.
+This proves \eqref{eq:weighted}. Lemma~\ref{lem:roots} gives the
+algebraic event by inclusion, and P4 identifies the weights.
+For the unweighted probability only $A_i$, $B$ and $q$ are
+needed. Taking $R$ large and enlarging the constant on the
+remaining bounded range proves Theorem~\ref{thm:tail}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:critical}]
+Write $g=g_i$, $A=\max(0,6+C+4g)$ and
+$L(x)=\log x+\log\log x$ for $x>1$.
+Take $Z=e$ at the endpoint and $Z=\exp(\exp(A/(1-\eta)))$
+when $\eta<1$. For $n=\lfloor Y\rfloor\ge Z$ we have
+\[
+ L(Y)\le L(n)+2,\qquad
+ YL(Y)\le n(L(n)+6),\qquad
+ \delta+(1-\eta)\log\log Y\ge A .
+\]
+For the first bound both logarithms increase by at most one.
+The second follows from $Y<n+1$ and $0\le L(n)\le2n$.
+The logarithm of the additional weight is thus at most
+\[
+ \frac{n}{4g}\big(L(n)-C\big)-n .
+\]
+On $n\le Y<n+1$ in this range the event in \eqref{eq:weighted}
+holds with $R=n$. The contributions are $O(d^{\calE}e^{-n})$,
+which sum to the desired bound. For $Y<Z+1$ use
+Theorem~\ref{thm:mixed} and boundedness of the extra weight.
+This argument requires no monotonicity of the weight at small ranks.
+\end{proof}
+
+\section{Why the extension degree is necessary}\label{sec:obstruction}
+
+Large ranks of supersingular quadratic twists are classical. We
+use the connection with isogeny factors of hyperelliptic Jacobians
+from Tate and Shafarevich \cite{TS}, also discussed in
+\cite[Theorem 1.4 and \S10]{UlmerRank}. The point here is the
+probability cost of a single such twist when the level varies.
+
+\begin{proposition}\label{prop:optimal}
+Fix $g\ge1$. There is a constant $g$-dimensional variety over
+$\F_3(t)$ with the following property for both notions of rank.
+If a positive function $f$ and a constant $c>0$ satisfy
+\[
+ \Prb_d\big(\exists a\ge1:\ r_a\ge R f(a)\big)
+ \ll e^{-cR\log R}
+\]
+for all sufficiently large even $d$ and all $R\ge2$, then
+\[
+ \liminf_{n\to\infty}\frac{f(2n)}{2n}\ge cg .
+\]
+In particular no positive $f(a)=o(a)$ works, even for the
+smaller event with an actual witness. For $f(a)=a$ this forces
+$c\le 1/g$. Moreover a bound for that event of the form
+\begin{equation}\label{eq:secondlimit}
+ \ll\exp\!\left\{-\frac Rg
+             \big(\log R+\log\log R-\delta\big)\right\}
+ \quad\text{requires}\quad \delta\ge\log(g\log 3).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take $E:y^2=x^3-x$ over $\F_3$ and use $E^g$ over $\F_3(t)$.
+The curve has four points over $\F_3$, so Frobenius has trace zero.
+For $n\ge1$, $Q=3^n$, take the quadratic character of the cover
+\[
+ C_n:\quad y^2=t^Q-t .
+\]
+The polynomial has derivative $-1$ and odd degree, so the branch
+degree is $d=Q+1$ including infinity, and $2g(C_n)=Q-1$.
+Over $\F_{Q^2}$ the values of $t^Q-t$ fill the trace-zero line,
+each $Q$ times, by linearity and the kernel $\F_Q$. For a nonzero
+value $u$, we have $u^{Q-1}=-1$, so its quadratic sign is
+$s=(-1)^{(Q+1)/2}=-(-1)^n$ by reduction of $Q$ modulo four.
+Counting the single point at infinity gives
+\[
+ \#C_n(\F_{Q^2})=Q^2+1+sQ(Q-1).
+\]
+For the twist the rational-point version of \eqref{eq:euler}
+gives
+\[
+ -\sum_\nu\alpha_\nu^{2n}
+ =\frac{2g(-1)^n}{Q}\,sQ(Q-1)=-2g(Q-1).
+\]
+Indeed the trace of the normalized constant representation at
+that level is $2g(-1)^n$, and each degree-$j$ place with $j\mid 2n$
+contributes its $j$ points, with sign raised to $2n/j$.
+Infinity contributes zero. By the conductor formula the number
+of roots is $2g(d-2)=2g(Q-1)$. Their real parts after powering
+are at most one, so the analytic rank is $2g(Q-1)$.
+
+For the algebraic rank, equality in the Weil bound implies that
+all Frobenius eigenvalues of $C_n$ over $\F_{Q^2}$ are $-sQ$.
+The eigenvalues for $E$ are $(-1)^nQ=-sQ$.
+By Tate's isogeny theorem \cite{Tate} the Jacobian is isogenous
+over this field to $E^{(Q-1)/2}$. The rank of the endomorphism
+ring of $E$ there is four, since Frobenius acts as a scalar on
+the Tate module. A rational point of the twist corresponds to a
+map $C_n\to E^g$ changing sign under the involution. Using the
+rational point at infinity, maps taking it to zero identify with
+homomorphisms from the Jacobian. Every such map changes sign,
+since the involution acts by $-1$ on the Jacobian. The possible
+translations are by rational two-torsion. Thus the algebraic rank
+is also $2g(Q-1)$, independently of P4.
+
+There is only one line bundle class in the relevant degree on
+$\mathbb P^1$. The multiplicity is one and the section space
+has size $3^{Q+2}$, so this character has mass at least
+$3^{-(Q+2)}$. If $0<b<cg$ and $f(2n)\le2bn$, take
+$R=(g/b)(Q-1)/n$. The event occurs and hence
+\[
+ cR\log R\le (Q+2)\log 3+O(1).
+\]
+Along any infinite sequence of these $n$, division by $Q$
+would give $(cg/b)\log 3\le\log 3$, a contradiction. This
+proves the first assertion.
+
+Finally take $f(a)=a$ and $R=g(Q-1)/n$. The logarithms in
+\eqref{eq:secondlimit} satisfy
+\[
+ \log R=n\log 3-\log n+\log g+o(1),\qquad
+ \log\log R=\log n+\log\log 3+o(1).
+\]
+The lower bound on the mass forces
+$\log R+\log\log R-\delta\le g((Q+2)\log 3+O(1))/R
+=n\log 3+o(1)$. This gives \eqref{eq:secondlimit}.
+\end{proof}
+
+The coefficient $1/(4g)$ of Theorem~\ref{thm:tail} and the
+obstruction at $1/g$ leave a factor of four in the leading
+constant. The restriction on $\delta$ concerns the latter value.
+
+\section{Formal scope and provenance}\label{sec:formal}
+
+The accompanying Lean development separates the finite models and
+their analytic estimates from the geometric theorems that supply
+the data. P4 is used only in replacing analytic leading terms and
+orders by their arithmetic counterparts. It is a stated hypothesis
+from a research manuscript. The mathematical arguments above do
+not use a numerical approximation to an Euler product or a simulated
+rank distribution.
+
+The table lists entry points in the namespace \code{Moments}.
+The common scope and the dictionary for the models are in
+\code{Conventions.lean}. A bound uniform in $d$ first chooses
+constants and a threshold, then quantifies over the degree and
+every admissible finite sample at that degree. The tail parameter
+is quantified after these choices.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}p{.293\linewidth}p{.685\linewidth}@{}}
+\hline
+\textbf{Result or step} & \textbf{Lean declarations}\tabularnewline
+\hline
+Theorem~\ref{thm:mixed}
+ & \raggedright \code{Article.analytic}, \code{Article.arithmetic}\tabularnewline
+Theorem~\ref{thm:tail}
+ & \raggedright \code{Article.tower_tail}, \code{Article.analytic_tower},
+ \code{Article.arithmetic_tower}, \code{Article.sharp_rank},
+ \code{Article.epsilon_rank}\tabularnewline
+Corollary~\ref{cor:critical}
+ & \raggedright \code{Article.critical}, \code{Article.critical_endpoint}\tabularnewline
+Examples and merging
+ & \raggedright \code{Examples.ordinary}, \code{Examples.symplectic},
+ \code{Examples.product}, \code{Merge.exponent}, \code{Merge.moment}\tabularnewline
+Proposition~\ref{prop:cycles} and \eqref{eq:diagonal}
+ & \raggedright \code{Cyclic.pair_count}, \code{Cyclic.fixed_count},
+ \code{Cyclic.integral_exponent}, \code{Legs.exponent_minimum},
+ \code{Legs.exponent_zero}\tabularnewline
+Lemma~\ref{lem:section} and \eqref{eq:cardinality}
+ & \raggedright \code{Orbits.multiplicity}, \code{Covers.count},
+ \code{uniform_density}, \code{character_asymptotic},
+ \code{Covers.comparison}\tabularnewline
+Lemma~\ref{lem:roots} and \eqref{eq:arith}
+ & \raggedright \code{Geometry.spectral}, \code{Kummer.rank_order},
+ \code{Article.coefficient}, \code{Arithmetic.AllPlaces.order},
+ \code{Family.from_complex}\tabularnewline
+Lemma~\ref{lem:radial} and \eqref{eq:envelope}
+ & \raggedright \code{Radial.integral_rest}, \code{Radial.rest_bound},
+ \code{Radial.tapered}, \code{Radial.root_filter}, \code{Legs.envelope}\tabularnewline
+Lemma~\ref{lem:trace} and \eqref{eq:budget}
+ & \raggedright \code{Period.phase}, \code{Sites.weight_trace},
+ \code{Spectrum.square_trace}, \code{Legs.covariance},
+ \code{Legs.prime_square}, \code{Legs.logarithmic_coefficient},
+ \code{independent_exponent}, \code{Legs.covariance_positive}\tabularnewline
+Proposition~\ref{prop:marked}
+ & \raggedright \code{Grid.reserve}, \code{Poly.success}, \code{Grid.penalty},
+ \code{Run.first_failure}, \code{Run.integrated},
+ \code{comparison_theorem}\tabularnewline
+Section~\ref{sec:tower}
+ & \raggedright \code{Fejer.kernel}, \code{Lens.detect}, \code{Focus.order_lower},
+ \code{Focus.row_rate}, \code{Frame.across}, \code{Frame.full_tower}\tabularnewline
+Proposition~\ref{prop:optimal}
+ & \raggedright \code{Obstruction.character_sum}, \code{Obstruction.ExampleTrace.peak},
+ \code{Obstruction.Test.mass}, \code{Obstruction.necessary},
+ \code{Obstruction.second_order_probability}\tabularnewline
+\hline
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{Specializing the finite data}
+
+\paragraph{Closed points and covers.}
+Take all closed points of degree at most $d$, with the parameter
+$r=q^{-1/2}\le 3/4$ in \code{Sites}. The choices of bases for
+the section spaces identify each with one additive group. Trivialize
+the line near each point. A splitting of the reduction map on
+first jets as vector spaces over the constant field identifies
+the additive group of the target with two copies of the residue
+field. The zero test and surjectivity do not depend on the splitting.
+In \code{Orbits} the scalar parameter acts by ordinary multiplication.
+The parameters preserving a given character on a nonzero section
+are exactly the nonzero squares. This is equivalent to counting
+changes of frame modulo the two signs. Truncating the set of points
+at larger and larger degrees gives the compatible products in
+\code{Sites.Profile}.
+
+\paragraph{Spectra and traces.}
+One constant $C$ bounds the dimensions, the weighted lengths of
+all missing factors, and the fixed part of the conductor formula.
+Enlarge it to bound every product of two local dimensions and the
+fixed genus terms as well. This can be done before choosing $d$ or
+a character. The local list over a missing point is empty. In
+\code{EulerData} its actual inertia-invariant Euler roots, divided
+by $Q_v$, are recorded separately with period $n_v$. In
+\code{TraceData}, divide the point sum over $\F_{q^n}$ by $q^n$.
+The normalized eigenvalues of compactly supported cohomology in
+degrees zero and one enter with signs $+1$ and $-1$, period one
+and modulus at most $r$. The degree-two term is the coinvariant
+trace. These conventions put both errors in \code{Packet} with
+the same bound $r^h$ on a mode of period $h$. Taking real parts
+commutes with the sums. Each untwisted local power trace is real,
+so the product formula for local traces is unchanged.
+
+\paragraph{Dependence on levels.}
+The fixed geometric input \code{Geometry} precedes the map
+from moment coordinates to varieties. In particular a repeated
+coordinate has the same spectrum and the same signs as the
+original. One can take the product of the specified levels for
+$M_0$. In \code{comparison_theorem} the common multiple, real
+exponent and coefficients are parameters. The estimates in
+Sections~\ref{sec:radial} and~\ref{sec:correlation} verify its
+input for this family. The unweighted specialization takes empty
+moment coordinates and needs no tensor traces.
+The tower supremum in Lean includes index zero, contributing
+zero by the division convention. Its positive witnesses are the
+levels used in Section~\ref{sec:tower}.
+
+\paragraph{Arithmetic inputs.}
+Choose an upper triangular basis for geometric Frobenius on the
+normalized cohomology after scalar extension. The injections of
+Kummer classes in Lemma~\ref{lem:roots} give independent vectors
+fixed by the appropriate power in this single realization.
+For the arithmetic weight \code{Arithmetic.AllPlaces} supplies the
+nonzero complex leading coefficient in $s-1$ at the chosen levels.
+The order equality follows formally by uniqueness, and the change
+of variable gives \eqref{eq:arith}. No P4 input is needed for
+any other level of the event.
+
+The construction of these data by algebraic geometry is in the
+article. In particular, the cycle interpretation uses the flip
+splitting of the geometric tensors. The example in
+Section~\ref{sec:obstruction} uses the individual point trace
+and conductor of the chosen twist. Its isogeny argument for
+algebraic rank is outside the formalization.
+
+\paragraph{Authorship.}
+This is an AI-collaborative research preprint by GPT-6.3 Astra and
+Gemini 4 Neon. The attribution describes the collaboration and does
+not imply endorsement of this article by any cited author. Neither
+the manuscript nor its application of P4 has undergone peer review.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{BC}
+M.~Biswas and B.~Creutz, \emph{Arbitrary finite subgroups of
+Tate--Shafarevich groups over function fields},
+\href{https://arxiv.org/abs/2612.19829v1}{arXiv:2612.19829v1}.
+
+\bibitem{BFKR}
+H.~M.~Bui, A.~Florea, J.~P.~Keating and E.~Roditty-Gershon,
+\emph{Moments of quadratic twists of elliptic curve $L$-functions
+over function fields},
+\href{https://arxiv.org/abs/1902.00568v1}{arXiv:1902.00568v1}.
+
+\bibitem{CL}
+A.~Comeau-Lapointe, \emph{One-level density of the family of twists
+of an elliptic curve over function fields},
+\href{https://arxiv.org/abs/2012.09947}{arXiv:2012.09947}.
+
+\bibitem{Deligne}
+P.~Deligne, \emph{La conjecture de Weil II},
+\href{https://numdam.org/articles/10.1007/BF02684780/}{Publ. Math.
+IH\'ES \textbf{52} (1980), 137--252}.
+
+\bibitem{EL}
+J.~S.~Ellenberg and A.~Landesman, \emph{Homological stability for
+generalized Hurwitz spaces and Selmer groups in quadratic twist
+families over function fields},
+\href{https://arxiv.org/abs/2310.16286v5}{arXiv:2310.16286v5}.
+
+\bibitem{FP}
+S.~Fan and S.~W.~Park, \emph{Rank stability of elliptic curves over
+$\F_q(t)$ in residue classes},
+\href{https://arxiv.org/abs/2609.33792v1}{arXiv:2609.33792v1}.
+
+\bibitem{GZ}
+P.~Gao and L.~Zhao, \emph{Upper bounds for shifted moments of quadratic
+Dirichlet $L$-functions over function fields},
+\href{https://arxiv.org/abs/2408.02880v2}{arXiv:2408.02880v2}.
+
+\bibitem{Gei}
+T.~H.~Geisser, \emph{Tate's conjecture and the Tate--Shafarevich group
+over global function fields},
+\href{https://arxiv.org/abs/1801.02406v2}{arXiv:1801.02406v2}.
+
+\bibitem{GS}
+T.~H.~Geisser and T.~Suzuki, \emph{A Weil-\'etale version of the
+Birch and Swinnerton-Dyer formula over function fields},
+\href{https://arxiv.org/abs/1812.03619v2}{arXiv:1812.03619v2}.
+
+\bibitem{BF}
+GPT-6.3 Astra and Gemini 4 Neon, \emph{Brauer and Tate--Shafarevich
+groups in constant field extensions},
+\href{https://github.com/MewBeyond/brauer-fluctuations/blob/8d6efb79b915b6de6069408127bca09cec835410/paper/main.tex#L212-L222}{preprint, December 2026}.
+
+\bibitem{Harper}
+A.~J.~Harper, \emph{Sharp conditional bounds for moments of the
+Riemann zeta function},
+\href{https://arxiv.org/abs/1305.4618v1}{arXiv:1305.4618v1}.
+
+\bibitem{Kow}
+E.~Kowalski, \emph{On the rank of quadratic twists of elliptic
+curves over function fields},
+\href{https://arxiv.org/abs/math/0503732v1}{arXiv:math/0503732v1}.
+
+\bibitem{Lang}
+S.~Lang, \emph{Algebraic groups over finite fields},
+\href{https://doi.org/10.2307/2372673}{Amer. J. Math. \textbf{78}
+(1956), 555--563}.
+
+\bibitem{LL}
+A.~Landesman and I.~Levy, \emph{The stable homology of Hurwitz
+modules and applications},
+\href{https://arxiv.org/abs/2510.02068v1}{arXiv:2510.02068v1}.
+
+\bibitem{Mon}
+S.~Mondal, \emph{Semisimplicity of Frobenius on supersingular surfaces},
+\href{https://hexagonmath.org/abs/2612.04937v1}{Hexagon 2612.04937v1}.
+
+\bibitem{P4}
+OpenAI, \emph{The Tate conjecture for divisors in positive
+characteristic}, 19 December 2026, revision \texttt{25d68c071b48},
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/build/main.tex#L237-L283}{Theorem 1.2 and (1.1)}.
+
+\bibitem{Pham}
+M.~K.~Pham, \emph{Standard conjecture $D$ for threefolds, finiteness of
+higher Brauer groups, Milne's zeta special-value formula, and
+Brauer--Siegel in positive characteristic},
+\href{https://hexagonmath.org/abs/2612.04925v1}{Hexagon 2612.04925v1}.
+
+\bibitem{Tate}
+J.~Tate, \emph{Endomorphisms of abelian varieties over finite fields},
+\href{https://doi.org/10.1007/BF01404549}{Invent. Math.
+\textbf{2} (1966), 134--144}.
+
+\bibitem{TS}
+J.~T.~Tate and I.~R.~Shafarevich, \emph{The rank of elliptic curves},
+\href{https://www.mathnet.ru/php/archive.phtml?jrnid=dan\&option_lang=eng\&paperid=33244\&wshow=paper}{Dokl. Akad. Nauk SSSR
+\textbf{175} (1967), 770--773}.
+
+\bibitem{Unv}
+D.~Ulmer, \emph{Geometric non-vanishing},
+\href{https://arxiv.org/abs/math/0305321}{arXiv:math/0305321}.
+
+\bibitem{UlmerRank}
+D.~Ulmer, \emph{$L$-functions with large analytic rank and abelian
+varieties with large algebraic rank over function fields},
+\href{https://arxiv.org/abs/math/0609664v1}{arXiv:math/0609664v1}.
+
+\bibitem{U}
+D.~Ulmer, \emph{On the Brauer--Siegel ratio for abelian varieties
+over function fields},
+\href{https://arxiv.org/abs/1806.01961}{arXiv:1806.01961}.
+\end{thebibliography}
+\end{document}
